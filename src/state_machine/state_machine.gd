@@ -3,9 +3,6 @@ extends Node
 
 
 @export var initial_state: State
-@export var entity: CharacterBody2D
-@export var move_component: MoveComponent
-@export var stats: MovementStats
 
 var current_state: State
 var _states: Dictionary[StringName, State] = {}
@@ -14,20 +11,17 @@ var _states: Dictionary[StringName, State] = {}
 func _ready() -> void:
 	for child: Node in get_children():
 		if child is State:
-			var state: State = child
-			state.machine = self
-			state.entity = entity
-			state.move_component = move_component
-			state.stats = stats
-			_states[StringName(state.name.to_lower())] = state
-	
+			_register_state(child as State)
+
 	if initial_state:
 		change_state(StringName(initial_state.name.to_lower()))
 	else:
 		push_warning("StateMachine: No initial_state assigned.")
-	
-	if not stats:
-		push_warning("StateMachine: No stats assigned.")
+
+
+func _register_state(state: State) -> void:
+	state.machine = self
+	_states[StringName(state.name.to_lower())] = state
 
 
 func change_state(new_state_name: StringName) -> void:
