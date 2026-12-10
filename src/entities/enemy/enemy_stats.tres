@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MovementStats" format=3 uid="uid://bspekakdsrncd"]
+
+[ext_resource type="Script" uid="uid://ch1y2xe1r87mf" path="res://src/resources/movement_stats.gd" id="1_2n4lp"]
+
+[resource]
+script = ExtResource("1_2n4lp")
+speed = 250.0
+air_speed = 250.0
+jump_velocity = -450.0
+metadata/_custom_type_script = "uid://ch1y2xe1r87mf"

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b5e0ebsgqivqp"]
+
+[ext_resource type="Texture2D" uid="uid://bumgkbek8n3p8" path="res://icon.svg" id="1_gojnm"]
+[ext_resource type="PackedScene" uid="uid://boisq2j7w4i21" path="res://src/entities/player/player.tscn" id="2_1c2mv"]
+[ext_resource type="PackedScene" uid="uid://dwlq5cj83tkjd" path="res://src/entities/enemy/enemy.tscn" id="3_wfa51"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ipog"]
+size = Vector2(530, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfa51"]
+size = Vector2(530, 20)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_13xlj"]
+distance = 30.0
+
+[node name="TestLevel" type="Node2D" unique_id=376622151]
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=613753382]
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=685613335]
+position = Vector2(255, 0)
+shape = SubResource("RectangleShape2D_5ipog")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1831894163]
+position = Vector2(1150, 0)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=83850860]
+position = Vector2(255, 0)
+shape = SubResource("RectangleShape2D_wfa51")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=757287159]
+position = Vector2(600, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1479801901]
+shape = SubResource("WorldBoundaryShape2D_13xlj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1046140115]
+scale = Vector2(10, 0.5)
+texture = ExtResource("1_gojnm")
+
+[node name="Player" parent="." unique_id=794861554 instance=ExtResource("2_1c2mv")]
+position = Vector2(592, 328)
+
+[node name="Enemy" parent="." unique_id=1543018529 instance=ExtResource("3_wfa51")]
+position = Vector2(592, 144)
