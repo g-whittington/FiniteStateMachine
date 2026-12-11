@@ -48,8 +48,9 @@ metadata/_custom_type_script = "uid://cotddilum1kwi"
 script = ExtResource("8_n7e5a")
 metadata/_custom_type_script = "uid://byfha1mippj44"
 
-[node name="Dash" type="Node" parent="MovementStateMachine" unique_id=1576166951]
+[node name="Dash" type="Node" parent="MovementStateMachine" unique_id=1576166951 node_paths=PackedStringArray("dash_cool_down_timer")]
 script = ExtResource("9_4f0qm")
+dash_cool_down_timer = NodePath("DashCoolDownTimer")
 metadata/_custom_type_script = "uid://cfd42lhvtys15"
 
 [node name="DashCoolDownTimer" type="Timer" parent="MovementStateMachine/Dash" unique_id=583023821]
