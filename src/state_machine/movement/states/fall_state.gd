@@ -1,5 +1,5 @@
 class_name FallState
-extends State
+extends MovementState
 
 
 func physics_update(delta: float) -> void:

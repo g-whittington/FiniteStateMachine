@@ -1,5 +1,5 @@
 class_name IdleState
-extends State
+extends MovementState
 
 
 func enter(_previous_state: State) -> void:

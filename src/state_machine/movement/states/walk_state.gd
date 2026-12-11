@@ -1,5 +1,5 @@
 class_name WalkState
-extends State
+extends MovementState
 
 
 func get_move_speed() -> float:

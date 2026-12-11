@@ -2,11 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://bumgkbek8n3p8" path="res://icon.svg" id="1_toqcl"]
 [ext_resource type="Script" uid="uid://8dkjihy80oo7" path="res://src/entities/enemy/enemy_movement_component.gd" id="2_y6j3k"]
-[ext_resource type="Script" uid="uid://dca2grm2bh1xb" path="res://src/state_machine/state_machine.gd" id="3_gdlib"]
-[ext_resource type="Script" path="res://src/state_machine/states/idle_state.gd" id="4_0wpy6"]
-[ext_resource type="Script" path="res://src/state_machine/states/walk_state.gd" id="5_j4a4q"]
-[ext_resource type="Script" path="res://src/state_machine/states/jump_state.gd" id="6_nqckx"]
-[ext_resource type="Script" path="res://src/state_machine/states/fall_state.gd" id="7_gdlib"]
+[ext_resource type="Script" uid="uid://budvwuvcrx45w" path="res://src/state_machine/movement/movement_state_machine.gd" id="3_0wpy6"]
+[ext_resource type="Resource" uid="uid://bspekakdsrncd" path="res://src/entities/enemy/enemy_stats.tres" id="4_j4a4q"]
+[ext_resource type="Script" uid="uid://d0dtkd6fh6ekt" path="res://src/state_machine/movement/states/idle_state.gd" id="5_0wpy6"]
+[ext_resource type="Script" uid="uid://ckahsvx3pgsjv" path="res://src/state_machine/movement/states/walk_state.gd" id="6_j4a4q"]
+[ext_resource type="Script" uid="uid://cotddilum1kwi" path="res://src/state_machine/movement/states/jump_state.gd" id="7_nqckx"]
+[ext_resource type="Script" uid="uid://byfha1mippj44" path="res://src/state_machine/movement/states/fall_state.gd" id="8_a0n1b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13xlj"]
 size = Vector2(32, 128)
@@ -32,23 +33,26 @@ autostart = true
 wait_time = 0.05
 autostart = true
 
-[node name="StateMachine" type="Node" parent="." unique_id=1034008908 node_paths=PackedStringArray("initial_state")]
-script = ExtResource("3_gdlib")
+[node name="MovementStateMachine" type="Node" parent="." unique_id=1566011978 node_paths=PackedStringArray("entity", "move_component", "initial_state")]
+script = ExtResource("3_0wpy6")
+entity = NodePath("..")
+move_component = NodePath("../MoveComponent")
+stats = ExtResource("4_j4a4q")
 initial_state = NodePath("Idle")
-metadata/_custom_type_script = "uid://dca2grm2bh1xb"
+metadata/_custom_type_script = "uid://budvwuvcrx45w"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=489366845]
-script = ExtResource("4_0wpy6")
+[node name="Idle" type="Node" parent="MovementStateMachine" unique_id=1307244446]
+script = ExtResource("5_0wpy6")
 metadata/_custom_type_script = "uid://d0dtkd6fh6ekt"
 
-[node name="Walk" type="Node" parent="StateMachine" unique_id=533558760]
-script = ExtResource("5_j4a4q")
+[node name="Walk" type="Node" parent="MovementStateMachine" unique_id=405789704]
+script = ExtResource("6_j4a4q")
 metadata/_custom_type_script = "uid://ckahsvx3pgsjv"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=183152762]
-script = ExtResource("6_nqckx")
+[node name="Jump" type="Node" parent="MovementStateMachine" unique_id=1069100836]
+script = ExtResource("7_nqckx")
 metadata/_custom_type_script = "uid://cotddilum1kwi"
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=272262914]
-script = ExtResource("7_gdlib")
+[node name="Fall" type="Node" parent="MovementStateMachine" unique_id=531044658]
+script = ExtResource("8_a0n1b")
 metadata/_custom_type_script = "uid://byfha1mippj44"
