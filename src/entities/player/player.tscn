@@ -3,12 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://bumgkbek8n3p8" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://sej07yhp5v82" path="res://src/entities/player/player_move_component.gd" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://dca2grm2bh1xb" path="res://src/state_machine/state_machine.gd" id="3_i3pqv"]
-[ext_resource type="Resource" uid="uid://nswsu8ujacmu" path="res://src/entities/player/player_stats.tres" id="4_4f0qm"]
-[ext_resource type="Script" uid="uid://d0dtkd6fh6ekt" path="res://src/state_machine/states/idle_state.gd" id="4_oih67"]
-[ext_resource type="Script" uid="uid://ckahsvx3pgsjv" path="res://src/state_machine/states/walk_state.gd" id="5_eb65w"]
-[ext_resource type="Script" uid="uid://cotddilum1kwi" path="res://src/state_machine/states/jump_state.gd" id="6_4f0qm"]
-[ext_resource type="Script" uid="uid://byfha1mippj44" path="res://src/state_machine/states/fall_state.gd" id="7_eb65w"]
-[ext_resource type="Script" uid="uid://cfd42lhvtys15" path="res://src/state_machine/states/dash_state.gd" id="7_tk761"]
+[ext_resource type="Script" path="res://src/state_machine/states/idle_state.gd" id="4_oih67"]
+[ext_resource type="Script" path="res://src/state_machine/states/walk_state.gd" id="5_eb65w"]
+[ext_resource type="Script" path="res://src/state_machine/states/jump_state.gd" id="6_4f0qm"]
+[ext_resource type="Script" path="res://src/state_machine/states/fall_state.gd" id="7_eb65w"]
+[ext_resource type="Script" path="res://src/state_machine/states/dash_state.gd" id="7_tk761"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13xlj"]
 size = Vector2(128, 128)
@@ -24,12 +23,9 @@ shape = SubResource("RectangleShape2D_13xlj")
 [node name="MoveComponent" type="Node" parent="." unique_id=2033694997]
 script = ExtResource("2_onrkg")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1748448059 node_paths=PackedStringArray("initial_state", "entity", "move_component")]
+[node name="StateMachine" type="Node" parent="." unique_id=1748448059 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_i3pqv")
 initial_state = NodePath("Idle")
-entity = NodePath("..")
-move_component = NodePath("../MoveComponent")
-stats = ExtResource("4_4f0qm")
 metadata/_custom_type_script = "uid://dca2grm2bh1xb"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=505354150]
